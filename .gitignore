@@ -39,8 +39,9 @@ vignettes/*.pdf
 # R Environment Variables
 .Renviron
 
-# pkgdown site
-docs/
+# pkgdown site (README figures are kept)
+/docs/*
+!/docs/*.png
 
 # translation temp files
 po/*~

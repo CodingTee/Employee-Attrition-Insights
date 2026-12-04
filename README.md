@@ -1,6 +1,6 @@
 # Employee Attrition Analysis & Prediction (R)
 
-A complete data analysis project that investigates **why employees leave** and builds predictive models to flag at-risk employees, implemented entirely in R as coursework for **CT127-3-2-PFDA: Programming for Data Analysis** (APU, Technology Park Malaysia).
+A complete data analysis project that investigates **why employees leave** and builds predictive models to flag at-risk employees, implemented entirely in R.
 
 ## 📊 Project Overview
 
@@ -14,7 +14,8 @@ The pipeline ends with a **Random Forest risk-scoring system** that assigns ever
 .
 ├── Code.R                          # Full analysis pipeline (run top-to-bottom)
 ├── dataset_employee_attrition.csv  # Dataset: 2,000 records, 35 columns
-├── Documentation .docx             # Full written report (APA referenced)
+├── Documentation.docx              # Full written report
+├── docs/                           # Figures used in this README
 └── README.md
 ```
 
@@ -67,8 +68,8 @@ Models are evaluated with Accuracy, Precision, **Recall** (the critical metric, 
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/<your-username>/employee-attrition-analysis.git
-   cd employee-attrition-analysis
+   git clone https://github.com/CodingTee/Employee-Attrition-Insights.git
+   cd Employee-Attrition-Insights
    ```
 2. Open `Code.R` in **RStudio** (the script auto-sets its working directory via `rstudioapi`).
 3. Run the entire script. Missing packages are **installed automatically** on first run:
@@ -85,10 +86,18 @@ Models are evaluated with Accuracy, Precision, **Recall** (the critical metric, 
 - **Tenure:** A clear "danger window" exists in the **first 0–3 years**; promotion stagnation amplifies risk, and serial job-hoppers inside the window form the maximum-risk profile.
 - **Modelling:** Random Forest (SMOTE-balanced) delivers the best Recall/AUC; its top features confirm the EDA findings from Objectives 1–3, closing the analysis loop.
 
+### Evidence from the models
+
+![Random Forest top 15 features, colour-coded by source objective](docs/rf-feature-importance.png)
+*The model independently recovers the risk groups identified in Objectives 1–3.*
+
+![Actual attrition rate by risk tier](docs/attrition-by-risk-tier.png)
+*The 0–100 risk score separates employees effectively: actual attrition rises from 9.6% in the Low tier to 75% in the Critical tier.*
+
 ## 📄 Documentation
 
-The full written report, including data description, assumptions, hypothesis, per-analysis techniques, findings and interpretation, is in `Documentation .docx`.
+The full written report, including data description, assumptions, hypothesis, per-analysis techniques, findings and interpretation, is in `Documentation.docx`.
 
 ## ⚠️ Disclaimer
 
-This project was completed as coursework for CT127-3-2-PFDA (Programming for Data Analysis). The dataset is for educational purposes only.
+The dataset is used for educational and illustrative purposes only.
